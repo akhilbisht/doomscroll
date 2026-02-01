@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b1320" />
+    <meta name="description" content="AI mental wellness companion for IT workdays." />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/icon.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+    <title>MindShift Workday</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <span class="brand-mark">MS</span>
+          <div>
+            <h1>MindShift Workday</h1>
+            <p>AI mental wellness for 9-5 IT teams in India.</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="install-btn" class="ghost-btn" hidden>Install</button>
+          <button id="open-settings" class="ghost-btn">Settings</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="card intro">
+          <h2>Daily Mental Fitness, Not Therapy</h2>
+          <p>
+            MindShift helps you regulate stress, protect boundaries, and build
+            recovery rituals. It does not provide medical advice.
+          </p>
+          <div class="pill-row">
+            <span class="pill">Workday rhythm</span>
+            <span class="pill">Micro-reset rituals</span>
+            <span class="pill">AI guidance</span>
+          </div>
+        </section>
+
+        <section class="grid">
+          <div class="card">
+            <h3>30-Second Check-In</h3>
+            <form id="checkin-form" class="stack">
+              <label>
+                Mood
+                <select name="mood" required>
+                  <option value="">Select</option>
+                  <option>Calm</option>
+                  <option>Focused</option>
+                  <option>Okay</option>
+                  <option>Stressed</option>
+                  <option>Overwhelmed</option>
+                </select>
+              </label>
+              <label>
+                Energy
+                <input name="energy" type="range" min="1" max="10" value="5" />
+              </label>
+              <label>
+                Stress
+                <input name="stress" type="range" min="1" max="10" value="5" />
+              </label>
+              <label>
+                One line about today
+                <input
+                  name="note"
+                  type="text"
+                  placeholder="Ex: late calls, low sleep, heavy meetings"
+                />
+              </label>
+              <button type="submit" class="primary-btn">Save Check-In</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>Stress Forecast</h3>
+            <p class="subtle">
+              Add your busy windows. We will suggest micro-resets before peaks.
+            </p>
+            <form id="schedule-form" class="stack">
+              <label>
+                Focus Window
+                <input name="label" type="text" placeholder="Ex: Standup" />
+              </label>
+              <div class="row">
+                <label>
+                  Start
+                  <input name="start" type="time" required />
+                </label>
+                <label>
+                  End
+                  <input name="end" type="time" required />
+                </label>
+              </div>
+              <button type="submit" class="secondary-btn">Add Window</button>
+            </form>
+            <ul id="schedule-list" class="list"></ul>
+            <div class="forecast" id="forecast-result">
+              <p>No forecast yet. Add a window to see guidance.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Micro-Resets</h3>
+            <p class="subtle">
+              Designed for desk-friendly recovery in 1-3 minutes.
+            </p>
+            <div class="chip-grid" id="reset-actions"></div>
+          </div>
+
+          <div class="card">
+            <h3>AI Wellness Coach</h3>
+            <p class="subtle">
+              Ask for a quick reset, boundary script, or anxiety offload.
+            </p>
+            <div class="chat-window" id="chat-window"></div>
+            <form id="chat-form" class="row">
+              <input
+                name="prompt"
+                type="text"
+                placeholder="Ex: I feel drained after meetings."
+                required
+              />
+              <button type="submit" class="primary-btn">Send</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="grid">
+          <div class="card">
+            <h3>Recovery Rituals</h3>
+            <ol class="ritual-list">
+              <li>2 minutes breathing or walking after meetings.</li>
+              <li>Hydrate before coffee and lunch.</li>
+              <li>End-of-day shutdown with a short reflection.</li>
+            </ol>
+            <button id="shutdown-btn" class="secondary-btn">
+              Start Shutdown Ritual
+            </button>
+            <div id="shutdown-steps" class="stack"></div>
+          </div>
+
+          <div class="card">
+            <h3>Weekly Insight</h3>
+            <div id="insight-panel" class="insight-panel"></div>
+          </div>
+        </section>
+      </main>
+
+      <aside id="settings-panel" class="settings-panel" aria-hidden="true">
+        <div class="settings-card">
+          <div class="row space-between">
+            <h3>AI Settings</h3>
+            <button id="close-settings" class="ghost-btn">Close</button>
+          </div>
+          <p class="subtle">
+            Use any OpenAI-compatible endpoint. Your key is stored locally on
+            this device only.
+          </p>
+          <form id="settings-form" class="stack">
+            <label>
+              API Base URL
+              <input
+                name="baseUrl"
+                type="url"
+                placeholder="https://api.openai.com/v1"
+              />
+            </label>
+            <label>
+              API Key
+              <input
+                name="apiKey"
+                type="password"
+                placeholder="sk-..."
+              />
+            </label>
+            <label>
+              Model
+              <input name="model" type="text" placeholder="gpt-4.1-mini" />
+            </label>
+            <label class="toggle">
+              <input name="mockMode" type="checkbox" />
+              <span>Use mock responses (offline friendly)</span>
+            </label>
+            <button type="submit" class="primary-btn">Save Settings</button>
+          </form>
+          <p class="disclaimer">
+            This app is not a replacement for professional care. If you are in
+            crisis, contact local emergency services.
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
